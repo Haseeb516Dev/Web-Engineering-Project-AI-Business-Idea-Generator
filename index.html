@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdeaForge PK — Pakistan Startup Idea Generator</title>
+    <meta name="description" content="Generate AI-powered startup ideas tailored for Pakistan's market. AgriTech, Islamic FinTech, EdTech, and more — all with PKR financials and local market analysis.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-canvas">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                </div>
+                <span class="logo-text">IdeaForge <span class="pk-badge">PK</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#generator">Generator</a>
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="#trends">Trends</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="nav-right">
+                <button id="historyBtn" class="btn-ghost">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                    Saved
+                    <span class="badge" id="savedCount">0</span>
+                </button>
+                <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#generator">Generator</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#trends">Trends</a>
+        <a href="#faq">FAQ</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-pill animate-fade-down">
+                <span class="pill-dot"></span>
+                Made for Pakistan's Startup Ecosystem
+            </div>
+            <h1 class="hero-title animate-fade-up">
+                Build the Next Big<br><span class="gradient-text">Pakistani Startup</span>
+            </h1>
+            <p class="hero-subtitle animate-fade-up delay-1">
+                Generate AI-powered startup ideas tailored for Pakistan — with PKR financials, local market analysis, Urdu-first products, and insights into AgriTech, Islamic FinTech, EdTech, and more.
+            </p>
+            <div class="hero-typing animate-fade-up delay-1">
+                <span class="typing-label">Try:</span>
+                <span class="typing-text" id="typingText"></span>
+                <span class="typing-cursor">|</span>
+            </div>
+            <div class="hero-stats animate-fade-up delay-2">
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Startup Ideas</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">PK Industries</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">PK Trends</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">PKR</span>
+                    <span class="stat-label">Financials</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title center">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    How It Works
+                </h2>
+                <p class="section-subtitle center">Generate a complete startup blueprint in 3 simple steps</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">01</div>
+                    <div class="step-icon purple">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <h3 class="step-title">Configure Parameters</h3>
+                    <p class="step-desc">Select your industry, target market, and budget range from Pakistan-specific options including AgriTech, Islamic FinTech, and more.</p>
+                </div>
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">02</div>
+                    <div class="step-icon cyan">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <h3 class="step-title">AI Generates Your Idea</h3>
+                    <p class="step-desc">Our engine analyzes Pakistan's market data, local competitors, and economic trends to generate a tailored startup concept with PKR financials.</p>
+                </div>
+                <div class="step-card animate-on-scroll">
+                    <div class="step-number">03</div>
+                    <div class="step-icon pk-green-icon">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="step-title">Get Full Blueprint</h3>
+                    <p class="step-desc">Receive a complete package — market analysis, business plan, competitor mapping, tech stack, and 3-year roadmap. Save, export, or share via WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generator Section -->
+    <section id="generator" class="section">
+        <div class="container">
+            <div class="glass-card generator-card animate-on-scroll">
+                <div class="card-header">
+                    <div class="card-icon purple">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="card-title">Pakistan Startup Idea Generator</h2>
+                        <p class="card-desc">Configure parameters and generate your next Pakistani startup idea</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Industry</label>
+                        <div class="select-wrapper">
+                            <select id="industry" class="form-select">
+                                <option value="any">🎲  Any Industry</option>
+                                <option value="agritech">🌾  AgriTech</option>
+                                <option value="islamicfintech">🕌  Islamic FinTech</option>
+                                <option value="edtech">📚  EdTech</option>
+                                <option value="ecommerce">🛒  E-Commerce</option>
+                                <option value="healthtech">🏥  HealthTech</option>
+                                <option value="logistics">🚛  Logistics</option>
+                                <option value="textiletech">🧵  Textile Tech</option>
+                                <option value="proptech">🏘️  PropTech</option>
+                                <option value="foodtech">🍽️  FoodTech</option>
+                                <option value="mobility">🛺  Mobility</option>
+                                <option value="saas">☁️  SaaS</option>
+                                <option value="ai_ml">🤖  AI / ML</option>
+                            </select>
+                            <svg class="select-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Target Market</label>
+                        <div class="select-wrapper">
+                            <select id="targetMarket" class="form-select">
+                                <option value="any">🌍  Any Market</option>
+                                <option value="b2b">🏢  B2B</option>
+                                <option value="b2c">👤  B2C</option>
+                                <option value="b2b2c">🔗  B2B2C</option>
+                                <option value="smb">📦  SMB</option>
+                            </select>
+                            <svg class="select-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Budget Range (PKR)</label>
+                        <div class="select-wrapper">
+                            <select id="budget" class="form-select">
+                                <option value="any">💰  Any Budget</option>
+                                <option value="bootstrap">🪙  Bootstrap (0 - 25 Lakh)</option>
+                                <option value="seed">🌱  Seed (25L - 2.5 Crore)</option>
+                                <option value="series_a">🚀  Series A (2.5Cr - 25 Crore)</option>
+                                <option value="growth">📈  Growth (25 Crore+)</option>
+                            </select>
+                            <svg class="select-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 4px;">
+                    <label class="form-label">Describe your interests or problem to solve <span class="optional-tag">optional</span></label>
+                    <textarea id="userPrompt" rows="3" placeholder="e.g., I want to help Pakistani farmers get better prices for their crops..." class="form-textarea"></textarea>
+                </div>
+
+                <button id="generateBtn" class="btn-generate">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    Generate Pakistan Startup Idea
+                    <span class="btn-shortcut">Ctrl + Enter</span>
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="glass-card loading-card hidden">
+                <div class="loader-container">
+                    <div class="ai-loader">
+                        <div class="loader-ring ring-1"></div>
+                        <div class="loader-ring ring-2"></div>
+                        <div class="loader-ring ring-3"></div>
+                        <div class="loader-core">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        </div>
+                    </div>
+                    <p class="loading-text" id="loadingText">Scanning Pakistan market opportunities...</p>
+                    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+                    <p class="loading-sub">Analyzing Pakistani market data, local competitors, and economic trends</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section hidden">
+                <div class="glass-card idea-main-card" id="ideaCard">
+                    <div class="idea-header">
+                        <div class="idea-header-left">
+                            <div class="idea-badges">
+                                <span id="ideaIndustryBadge" class="badge-tag purple"></span>
+                                <span id="ideaMarketBadge" class="badge-tag cyan"></span>
+                                <span class="badge-tag pk-green">Pakistan</span>
+                            </div>
+                            <h3 id="ideaTitle" class="idea-title"></h3>
+                        </div>
+                        <div class="idea-actions">
+                            <button id="saveIdeaBtn" class="btn-save" title="Save Idea">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                            </button>
+                            <button id="exportIdeaBtn" class="btn-save" title="Copy to Clipboard">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                            </button>
+                            <button id="shareIdeaBtn" class="btn-save" title="Share via WhatsApp">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="ideaDescription" class="idea-description"></p>
+
+                    <div class="scores-grid">
+                        <div class="score-card">
+                            <div class="score-icon purple">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                            </div>
+                            <div class="score-info">
+                                <span class="score-label">Innovation</span>
+                                <span class="score-value purple" id="scoreInnovation"></span>
+                            </div>
+                            <div class="score-bar"><div id="barInnovation" class="score-fill purple"></div></div>
+                        </div>
+                        <div class="score-card">
+                            <div class="score-icon cyan">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="score-info">
+                                <span class="score-label">Feasibility</span>
+                                <span class="score-value cyan" id="scoreFeasibility"></span>
+                            </div>
+                            <div class="score-bar"><div id="barFeasibility" class="score-fill cyan"></div></div>
+                        </div>
+                        <div class="score-card">
+                            <div class="score-icon pk-green-score">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="score-info">
+                                <span class="score-label">Market Size</span>
+                                <span class="score-value emerald" id="scoreMarket"></span>
+                            </div>
+                            <div class="score-bar"><div id="barMarket" class="score-fill emerald"></div></div>
+                        </div>
+                        <div class="score-card">
+                            <div class="score-icon amber-score">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="score-info">
+                                <span class="score-label">Profitability</span>
+                                <span class="score-value amber" id="scoreProfit"></span>
+                            </div>
+                            <div class="score-bar"><div id="barProfit" class="score-fill amber"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="glass-card tabs-card">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" data-tab="market">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            Market Analysis
+                        </button>
+                        <button class="tab-btn" data-tab="plan">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                            Business Plan
+                        </button>
+                        <button class="tab-btn" data-tab="competitors">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Competitors
+                        </button>
+                        <button class="tab-btn" data-tab="techstack">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                            Tech Stack
+                        </button>
+                    </div>
+
+                    <div class="tabs-content" id="tabContent">
+                        <div id="tab-market" class="tab-panel active">
+                            <div class="analysis-grid">
+                                <div class="analysis-block">
+                                    <div class="block-header"><span class="block-dot purple"></span><h4>Target Audience</h4></div>
+                                    <ul id="targetAudience" class="block-list"></ul>
+                                </div>
+                                <div class="analysis-block">
+                                    <div class="block-header"><span class="block-dot cyan"></span><h4>Revenue Streams</h4></div>
+                                    <ul id="revenueStreams" class="block-list"></ul>
+                                </div>
+                                <div class="analysis-block">
+                                    <div class="block-header"><span class="block-dot emerald"></span><h4>Market Opportunities</h4></div>
+                                    <ul id="marketOpportunities" class="block-list"></ul>
+                                </div>
+                                <div class="analysis-block">
+                                    <div class="block-header"><span class="block-dot amber"></span><h4>Key Risks</h4></div>
+                                    <ul id="keyRisks" class="block-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-plan" class="tab-panel hidden">
+                            <div class="plan-section">
+                                <div class="mission-block">
+                                    <div class="block-header"><span class="block-dot emerald"></span><h4>Mission Statement</h4></div>
+                                    <p id="mission" class="mission-text"></p>
+                                </div>
+                                <h4 class="roadmap-title">Roadmap</h4>
+                                <div class="roadmap-grid">
+                                    <div class="roadmap-phase phase-1">
+                                        <div class="phase-badge purple">Phase 1</div>
+                                        <span class="phase-time">0 – 6 months</span>
+                                        <ul id="phase1" class="block-list"></ul>
+                                    </div>
+                                    <div class="roadmap-phase phase-2">
+                                        <div class="phase-badge cyan">Phase 2</div>
+                                        <span class="phase-time">6 – 12 months</span>
+                                        <ul id="phase2" class="block-list"></ul>
+                                    </div>
+                                    <div class="roadmap-phase phase-3">
+                                        <div class="phase-badge pk-green-badge">Phase 3</div>
+                                        <span class="phase-time">12 – 24 months</span>
+                                        <ul id="phase3" class="block-list"></ul>
+                                    </div>
+                                </div>
+                                <h4 class="roadmap-title" style="margin-top: 32px;">Financial Projections (PKR)</h4>
+                                <div id="financials" class="financials-grid"></div>
+                            </div>
+                        </div>
+
+                        <div id="tab-competitors" class="tab-panel hidden">
+                            <div id="competitorsList" class="competitors-grid"></div>
+                        </div>
+
+                        <div id="tab-techstack" class="tab-panel hidden">
+                            <div id="techStackList" class="techstack-grid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pakistan Ecosystem Stats Section -->
+    <section id="ecosystem" class="section">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title center">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm0 0h18"/></svg>
+                    Pakistan Startup Ecosystem
+                </h2>
+                <p class="section-subtitle center">Key numbers driving Pakistan's tech revolution</p>
+            </div>
+            <div class="ecosystem-grid">
+                <div class="eco-card animate-on-scroll">
+                    <div class="eco-icon">💻</div>
+                    <div class="eco-value">300K+</div>
+                    <div class="eco-label">Registered Freelancers</div>
+                    <div class="eco-sub">Pakistan ranked #4 globally on Fiverr</div>
+                </div>
+                <div class="eco-card animate-on-scroll">
+                    <div class="eco-icon">💰</div>
+                    <div class="eco-value">$2.6B</div>
+                    <div class="eco-label">IT Exports</div>
+                    <div class="eco-sub">Growing 25% YoY, targeting $15B by 2030</div>
+                </div>
+                <div class="eco-card animate-on-scroll">
+                    <div class="eco-icon">🚀</div>
+                    <div class="eco-value">3,000+</div>
+                    <div class="eco-label">Active Startups</div>
+                    <div class="eco-sub">Supported by 30+ incubators nationwide</div>
+                </div>
+                <div class="eco-card animate-on-scroll">
+                    <div class="eco-icon">📱</div>
+                    <div class="eco-value">190M+</div>
+                    <div class="eco-label">Mobile Subscribers</div>
+                    <div class="eco-sub">80M+ broadband users and growing fast</div>
+                </div>
+                <div class="eco-card animate-on-scroll">
+                    <div class="eco-icon">👨‍💻</div>
+                    <div class="eco-value">64%</div>
+                    <div class="eco-label">Under 30 Population</div>
+                    <div class="eco-sub">World's largest youth demographic dividend</div>
+                </div>
+                <div class="eco-card animate-on-scroll">
+                    <div class="eco-icon">🦄</div>
+                    <div class="eco-value">2</div>
+                    <div class="eco-label">Unicorns</div>
+                    <div class="eco-sub">Bazaar Technologies & more on the way</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Trends Section -->
+    <section id="trends" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        Pakistan Market Trends
+                    </h2>
+                    <p class="section-subtitle">Latest trends shaping Pakistan's startup landscape</p>
+                </div>
+                <button id="refreshTrends" class="btn-ghost">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    Refresh
+                </button>
+            </div>
+            <div id="trendsGrid" class="trends-grid"></div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title center">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Frequently Asked Questions
+                </h2>
+                <p class="section-subtitle center">Everything you need to know about IdeaForge PK</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is this tool free to use?</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, IdeaForge PK is completely free. All idea generation, market analysis, and business planning features work directly in your browser with no API keys or sign-up required.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Why is this focused on Pakistan?</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Pakistan has a booming startup ecosystem with 220M+ people, 64% youth population, and massive untapped markets in AgriTech, Islamic FinTech, and EdTech. Our ideas include PKR financials, local competitor analysis, and Pakistan-specific market data that generic tools don't provide.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How accurate are the financial projections?</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Financial projections are estimates based on publicly available market data and comparable Pakistani startups. They serve as a starting point for your business plan — always validate with your own research, local market conditions, and financial advisors.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I share or export the generated ideas?</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! Each generated idea can be saved to your browser, copied to clipboard as formatted text, or shared directly via WhatsApp. You can also save multiple ideas and compare them later from the Saved panel.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What industries are covered for Pakistan?</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We cover 12 Pakistan-relevant industries: AgriTech, Islamic FinTech, EdTech, E-Commerce, HealthTech, Logistics, Textile Tech, PropTech, FoodTech, Mobility, SaaS, and AI/ML. Each idea includes Pakistan-specific market data, local competitors, and PKR financials.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Saved Ideas Modal -->
+    <div id="savedModal" class="modal-overlay hidden">
+        <div class="modal-backdrop" id="modalOverlay"></div>
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                    Saved Ideas
+                </h3>
+                <button id="closeModal" class="btn-close">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="savedIdeasList" class="saved-list"></div>
+                <div id="noSavedIdeas" class="empty-state">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                    </div>
+                    <p class="empty-title">No saved ideas yet</p>
+                    <p class="empty-sub">Generate and save Pakistani startup ideas to see them here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span id="toastMessage">Idea saved!</span>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon small">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        </div>
+                        IdeaForge PK
+                    </div>
+                    <p class="footer-tagline">AI-powered startup idea generator built for Pakistan's entrepreneurs, dreamers, and builders.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#generator">Generator</a>
+                    <a href="#ecosystem">Ecosystem</a>
+                    <a href="#trends">Trends</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Industries</h4>
+                    <span>AgriTech</span>
+                    <span>Islamic FinTech</span>
+                    <span>EdTech</span>
+                    <span>E-Commerce</span>
+                    <span>HealthTech</span>
+                    <span>Logistics & more</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-stats">
+                    <span class="footer-stat">
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <span id="totalGenerated">0</span> Ideas Generated
+                    </span>
+                    <span class="footer-divider">•</span>
+                    <span class="footer-stat">
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm0 0h18"/></svg>
+                        Made for Pakistan
+                    </span>
+                </div>
+                <p>&copy; 2026 IdeaForge PK — Built with passion for Pakistan's startup ecosystem</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="logic.js"></script>
+</body>
+</html>
